@@ -1,0 +1,413 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Chang Chong Yu Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: sticky bar, split hero with a "statement" card, project case studies with media, ruled lists for skills and history. */
+:root{
+  --bg:#F8F9FB; --surface:#FFFFFF; --ink:#0F1F3D; --muted:#5B6882; --line:#E1E6EF;
+  --accent:#4F6FA3; --accent-ink:#FFFFFF; --accent-soft:#E8EEF7; --amber:#4F6FA3;
+  --shadow:0 1px 2px rgba(15,31,61,.05),0 10px 30px rgba(15,31,61,.06);
+  --font-display:"Plus Jakarta Sans",system-ui,sans-serif;
+  --font-body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"Plus Jakarta Sans",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0A1426; --surface:#101D36; --ink:#E9EEF8; --muted:#9AA9C4; --line:#223152;
+  --accent:#8FAEE0; --accent-ink:#0A1426; --accent-soft:#162646; --amber:#8FAEE0;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.3); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0A1426; --surface:#101D36; --ink:#E9EEF8; --muted:#9AA9C4; --line:#223152;
+  --accent:#8FAEE0; --accent-ink:#0A1426; --accent-soft:#162646; --amber:#8FAEE0;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.3); color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--font-body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--font-display);font-weight:700;line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.02em}
+p{margin:0}
+.label{font:500 12px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tag{font:500 12px/1 var(--font-mono);padding:6px 9px;border:1px solid var(--line);border-radius:6px;color:var(--muted);background:var(--surface);white-space:nowrap}
+
+/* header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+header.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:20px;height:56px}
+.brand{font:700 17px var(--font-display);text-decoration:none;letter-spacing:-.01em;margin-right:auto;white-space:nowrap}
+.brand span{color:var(--accent)}
+nav{display:flex;gap:4px}
+nav a{font-size:14px;text-decoration:none;color:var(--muted);padding:8px 10px;border-radius:6px}
+nav a:hover{color:var(--ink);background:var(--accent-soft)}
+.icon-btn{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);width:36px;height:36px;border-radius:8px;cursor:pointer;display:grid;place-items:center}
+.icon-btn:hover{border-color:var(--accent)}
+.icon-btn svg{width:18px;height:18px}
+
+/* hero */
+.hero{padding-block:72px 64px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:56px;align-items:center}
+.hero .label{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.hero .label i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.hero h1{font-size:clamp(2.6rem,6.4vw,4.6rem)}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.label,.tag,.ev,.dots,.when,.item .when,.rec li small,.stmt dt,.shot figcaption{font-family:var(--font-body)}
+.label{font-weight:600;letter-spacing:.1em}
+.ev{font-weight:600}
+.hero .lede{margin-top:22px;max-width:56ch;font-size:1.0625rem;color:var(--muted)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 14px var(--font-body);padding:12px 18px;border-radius:8px;text-decoration:none;border:1px solid var(--line);background:var(--surface);cursor:pointer;color:var(--ink)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.stmt{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+.stmt-head{display:flex;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--accent-soft)}
+.stmt-head .label{margin:0;color:var(--ink)}
+.stmt dl{margin:0}
+.stmt .row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:13px 18px;border-bottom:1px dashed var(--line);font-size:14px}
+.stmt .row:last-child{border-bottom:0}
+.stmt dt{font:500 12px/1.9 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.stmt dd{margin:0;font-weight:500}
+
+.photo{justify-self:center;width:100%;max-width:340px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:14px}
+.ph{aspect-ratio:4/5;border-radius:12px;background:linear-gradient(160deg,var(--accent-soft),var(--bg));display:grid;place-items:end center;color:var(--accent);overflow:hidden}
+.ph svg{width:72%;opacity:.55;margin-bottom:-6%}.ph img{width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block}
+.ph-cap{display:grid;gap:2px;padding:14px 6px 4px;font-size:13px;color:var(--muted)}.ph-cap b{color:var(--ink);font-size:15px}
+.comp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px;display:grid;gap:10px;align-content:start}
+.card svg{width:26px;height:26px;color:var(--accent)}
+.card h3{font-size:1.05rem;letter-spacing:-.01em}
+.card p{color:var(--muted);font-size:14.5px}
+.tl{list-style:none;margin:0;padding:0;position:relative;display:grid;gap:0}
+.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl li{position:relative;padding:0 0 36px 36px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;background:var(--surface);border:3px solid var(--accent)}
+.tl .when{font-size:13px;font-weight:600;color:var(--accent)}
+.tl h3{font-size:1.15rem;margin:4px 0 2px}
+.tl .org{color:var(--muted);font-size:14.5px}
+.tl ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:15px}.tl ul li{padding:0;margin-top:5px}.tl ul li::before{display:none}
+.metrics{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.metric{font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--accent-soft);color:var(--ink)}
+.tl-wrap{max-width:760px}
+/* sections */
+section{padding-block:72px;border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.sec-head h2{font-size:clamp(1.8rem,4vw,2.5rem)}
+.sec-head p{max-width:46ch;color:var(--muted);font-size:15px}
+
+/* projects */
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:44px;border-top:1px dashed var(--line)}
+.proj:first-of-type{border-top:0;padding-top:0}
+.proj.flip .media{order:2}
+.proj h3{font-size:clamp(1.4rem,2.6vw,1.9rem);margin:12px 0 4px}
+.proj .ev{font:500 13px var(--font-mono);color:var(--amber)}
+.proj ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.proj li{position:relative;padding-left:20px;color:var(--muted);font-size:15px}
+.proj li::before{content:"";position:absolute;left:0;top:.7em;width:10px;height:2px;background:var(--accent)}
+.proj .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.shot{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow);margin:0}
+.shot img,.shot video{display:block;width:100%;height:auto}
+.shot figcaption{font:400 12px var(--font-mono);color:var(--muted);padding:9px 12px;border-top:1px solid var(--line)}
+.video-box{background:linear-gradient(145deg,#111c33,#080f20);width:100%;max-width:none;margin:0;border-radius:18px;overflow:hidden}
+.video-box video{display:block;width:100%;height:auto;aspect-ratio:1328/1080;object-fit:contain;background:#080f20}
+.video-box figcaption{padding:12px 16px;font-size:13px;letter-spacing:.01em}
+.proj.feature .media{min-width:0}
+@media (min-width:861px){.proj.feature{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:44px}}
+@media (max-width:860px){.video-box video{aspect-ratio:1328/1080}}
+.feature .media{grid-column:1/-1}
+.feature{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.feature .media{grid-column:auto}
+
+.scroller{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:thin}
+.scroller>figure{flex:0 0 100%;scroll-snap-align:start;min-width:0}
+.pager{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.pager .dots{font:500 12px var(--font-mono);color:var(--muted)}
+.pager .btns{display:flex;gap:8px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.portrait{max-width:300px;margin-inline:auto}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+.skill{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.skill .chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:14px;font-weight:500;padding:6px 12px;border-radius:999px;background:var(--accent-soft);color:var(--ink)}
+
+/* history */
+.hist{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+.hist h3{font-size:1.2rem;margin-bottom:18px}
+.item{padding:16px 0;border-top:1px solid var(--line)}
+.item .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline}
+.item b{font-weight:600}
+.item .when{font:400 12px var(--font-mono);color:var(--muted)}
+.item .role{color:var(--accent);font-size:14px;font-weight:500;margin-top:2px}
+.item ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:14.5px}
+.item li{margin-top:4px}
+
+/* recognition */
+.rec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:56px}
+.rec h3{font-size:1.2rem;margin-bottom:18px}
+.rec ul{list-style:none;margin:0;padding:0}
+.rec li{padding:11px 0;border-top:1px solid var(--line);font-size:14.5px;display:flex;justify-content:space-between;gap:16px}
+.rec li small{font:400 12px var(--font-mono);color:var(--muted);white-space:nowrap;padding-top:3px}
+
+/* contact */
+.contact{background:var(--ink);color:var(--bg);border-radius:16px;padding:48px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+.contact h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+.contact p{margin-top:12px;opacity:.8;max-width:44ch}
+.contact .lines{display:grid;gap:10px}
+.cline{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid color-mix(in srgb,var(--bg) 25%,transparent);border-radius:10px;font-size:15px;min-width:0}
+.cline span{overflow-wrap:anywhere;user-select:all}
+.cline button{appearance:none;border:0;background:var(--accent);color:var(--accent-ink);font:600 12px var(--font-body);padding:7px 12px;border-radius:6px;cursor:pointer;flex:none}
+footer{padding-block:32px 48px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:860px){
+  .comp{grid-template-columns:minmax(0,1fr)}
+  .photo{max-width:260px}
+  nav{display:none}
+  .hero-grid,.proj,.feature,.hist,.rec,.contact,.skills{grid-template-columns:minmax(0,1fr)}
+  .hero-grid{gap:40px}.hero{padding-block:48px 40px}
+  .proj.flip .media{order:0}
+  .proj{gap:24px}
+  section{padding-block:52px}
+  .contact{padding:28px 20px}
+  .skill{grid-template-columns:minmax(0,1fr);gap:10px}
+  .skills{gap:0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+</style>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top">Chong Yu<span>.</span></a>
+    <nav aria-label="Sections">
+      <a href="#skills">Competencies</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#recognition">Education</a><a href="#contact">Contact</a>
+    </nav>
+    <button class="icon-btn" id="theme" type="button" aria-label="Toggle light and dark theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap hero">
+  <div class="hero-grid">
+    <div>
+      <div class="label"><i></i>Business analyst intern · Open to opportunities</div>
+      <h1>Business analysis that turns data into <em>clear decisions.</em></h1>
+      <p class="lede">I am Chang Chong Yu, a Year 2 Business &amp; Financial Technology student at Nanyang Polytechnic with a strong interest in business analysis, financial technology and using data to drive business decisions. I build dashboards, prototypes and web apps with Power BI, SQL, C# and Python.</p>
+      <div class="cta">
+        <a class="btn primary" href="assets/Chang-Chong-Yu-Resume.pdf" target="_blank" rel="noopener">Download Resume</a>
+        <a class="btn" href="#projects">View projects</a>
+      </div>
+    </div>
+    <aside class="photo" aria-label="Profile photo">
+        <div class="ph"><img src="assets/profile-photo.jpeg" alt="Chang Chong Yu" loading="lazy"></div>
+        <div class="ph-cap"><b>Chang Chong Yu</b><span>Business &amp; Financial Technology, Nanyang Polytechnic</span></div>
+      </aside>
+  </div>
+</div>
+
+<section id="skills">
+<div class="wrap">
+  <div class="sec-head"><h2>Core competencies</h2><p>Technical tools for analysis and building, applied across the projects below.</p></div>
+  <div class="comp">
+    <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h3>Business analysis</h3><p>Turning open data and project requirements into KPIs, findings and recommendations that decision-makers can act on.</p></div>
+    <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><h3>Data analytics</h3><p>Interactive Power BI dashboards with DAX, plus Excel and SQL for cleaning, querying and summarising data.</p></div>
+    <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg><h3>Fintech prototyping</h3><p>Banking app journeys such as PayNow transfers with safety checks, built in React Native, Node.js and PostgreSQL.</p></div>
+    <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg><h3>Web development</h3><p>Full-stack apps in Python, Flask and SQLite with CRUD, upload validation, CSRF protection and Bootstrap front ends.</p></div>
+    <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v6H4zM4 14h10v6H4z"/></svg><h3>Planning and process</h3><p>Scale-up plans with cost estimates, impact projections and pilot timelines for the CleanLoop recycling station.</p></div>
+    <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 1.5 6 5.5"/></svg><h3>Teamwork and communication</h3><p>Worked in teams of 5 and 6, and took part in a cross-cultural exchange programme in Suzhou.</p></div>
+  </div>
+  <div class="metrics" style="margin-top:24px"><span class="metric">Python</span><span class="metric">SQL</span><span class="metric">C#</span><span class="metric">HTML / CSS</span><span class="metric">Flask</span><span class="metric">REST APIs</span><span class="metric">SQLite</span><span class="metric">Power BI</span><span class="metric">Excel</span></div>
+</div>
+</section>
+
+<section id="projects">
+<div class="wrap">
+  <div class="sec-head"><h2>Selected projects</h2><p>Four projects across banking, analytics, web development and sustainability.</p></div>
+
+  <article class="proj feature">
+    <div class="media">
+      <figure class="shot video-box">
+        <video id="demo" controls preload="metadata" playsinline poster="assets/flexbank-poster.jpg">
+          <source src="assets/flexbank-demo.mp4" type="video/mp4">
+          Your browser cannot play this video.
+        </video>
+        <figcaption>FlexBank prototype walkthrough</figcaption>
+      </figure>
+    </div>
+    <div>
+      <span class="label">Team of 5 · Fintech</span>
+      <h3>FlexBank: Adaptive Banking Prototype</h3>
+      <div class="ev">OCBC IGNITE Challenge</div>
+      <ul>
+        <li>Collaborated in a team of 5 to build an adaptive banking app prototype.</li>
+        <li>Developed the PayNow transfer journey with safety checks, and a Node.js backend for login and transfers.</li>
+        <li>Built customisable quick actions and a financial calendar.</li>
+      </ul>
+      <div class="tags"><span class="tag">React Native</span><span class="tag">Expo</span><span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">PostgreSQL</span></div>
+    </div>
+  </article>
+
+  <article class="proj flip">
+    <div class="media">
+      <div class="scroller" id="dash" tabindex="0" aria-label="Dashboard screenshots">
+        <figure class="shot"><img src="assets/dash-funding.jpg" alt="Funding and life expectancy dashboard page" loading="lazy"><figcaption>Page 1 · Funding &amp; life expectancy</figcaption></figure>
+        <figure class="shot"><img src="assets/dash-risk.jpg" alt="Health risk profile dashboard page" loading="lazy"><figcaption>Page 2 · Health risk profile</figcaption></figure>
+        <figure class="shot"><img src="assets/dash-trends.jpg" alt="Health expenditure trends dashboard page" loading="lazy"><figcaption>Page 3 · Health expenditure trends</figcaption></figure>
+      </div>
+      <div class="pager"><span class="dots" id="dashN">1 / 3</span><div class="btns">
+        <button class="icon-btn" type="button" id="prev" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button class="icon-btn" type="button" id="next" aria-label="Next screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div></div>
+    </div>
+    <div>
+      <span class="label">Data analytics</span>
+      <h3>Singapore Urban Liveability &amp; Sustainability Dashboard</h3>
+      <div class="ev">Power BI · Excel · DAX</div>
+      <ul>
+        <li>Created an interactive dashboard using data from SingStat, Data.gov.sg and other sources.</li>
+        <li>Developed KPIs on housing affordability, healthcare expenditure and ageing population.</li>
+        <li>Built interactive visualisations to analyse sustainability trends.</li>
+        <li>Presented findings through user-friendly dashboards.</li>
+      </ul>
+      <div class="tags"><span class="tag">Power BI</span><span class="tag">Excel</span><span class="tag">DAX</span></div>
+    </div>
+  </article>
+
+  <article class="proj">
+    <div class="media">
+      <div class="pair">
+        <figure class="shot"><img src="assets/portal-upload.jpg" alt="Resume upload page with PDF upload and paste text options" loading="lazy"><figcaption>Upload: PDF or pasted text</figcaption></figure>
+        <figure class="shot"><img src="assets/portal-archive.jpg" alt="Resume archives page listing saved resumes" loading="lazy"><figcaption>Archive: search, rename, delete</figcaption></figure>
+      </div>
+    </div>
+    <div>
+      <span class="label">Team project · Full-stack</span>
+      <h3>AI-Powered Resume Up-Profiling &amp; Job Fit Scoring Portal</h3>
+      <div class="ev">Python · Flask · SQLite</div>
+      <ul>
+        <li>Worked with others to build a full-stack web application to analyse resumes against job descriptions.</li>
+        <li>Built a responsive upload interface with Bootstrap 5 and AJAX, accepting a PDF or pasted resume text with instant feedback and no page refresh.</li>
+        <li>Used Python extraction logic to parse uploaded files, then stored the sanitised data in SQLite. Users can search, rename, open or delete saved resumes.</li>
+        <li>Developed CRUD functionality, secure PDF upload validation and CSRF protection.</li>
+      </ul>
+      <div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">SQLite</span><span class="tag">Bootstrap</span><span class="tag">JavaScript</span></div>
+    </div>
+  </article>
+
+  <article class="proj flip">
+    <div class="media">
+      <figure class="shot portrait"><img src="assets/cleanloop-3d.jpg" alt="3D prototype of the CleanLoop recycling station" loading="lazy"><figcaption>3D prototype of the station</figcaption></figure>
+    </div>
+    <div>
+      <span class="label">Team of 6 · Sustainability</span>
+      <h3><a href="https://cleanloop-nu.vercel.app/" target="_blank" rel="noopener">CleanLoop: AI Recycling Station ↗</a></h3>
+      <div class="ev">SG Eco Loop</div>
+      <ul>
+        <li>Collaborated in a team of 6 to design an AI-assisted recycling station that detects contaminated containers and guides users to clean them.</li>
+        <li>Led the scale-up plan, including cost estimates, impact projections and a pilot timeline.</li>
+        <li>Designed and built the 3D prototype with teammates to demonstrate the user experience, plus a web page to present the concept and its features.</li>
+      </ul>
+      <div class="tags"><span class="tag">Business planning</span><span class="tag">Sustainability</span><span class="tag">3D prototype</span></div>
+      <p style="margin-top:18px"><a class="btn" href="https://cleanloop-nu.vercel.app/" target="_blank" rel="noopener">Visit Eco Loop website ↗</a></p>
+    </div>
+  </article>
+</div>
+</section>
+
+<section id="experience">
+<div class="wrap">
+  <div class="sec-head"><h2>Work experience</h2><p>Roles and activities in chronological order.</p></div>
+  <div class="tl-wrap"><ol class="tl">
+    <li><div class="when">2021 – 2024</div><h3>Class Committee, Media &amp; IT Representative</h3><div class="org">Woodlands Secondary School</div>
+      <ul><li>Assisted teachers with setting up the projector.</li><li>Helped with any IT related queries.</li></ul></li>
+    <li><div class="when">Dec 2024 – Jan 2025</div><h3>Chinese New Year Packer</h3><div class="org">La Levain</div>
+      <ul><li>Packed festive cookies accurately during peak season.</li><li>Maintained quality standards and ensured goods were packed safely and on time.</li></ul></li>
+    <li><div class="when">12 – 17 Oct 2025</div><h3>International Exchange Programme</h3><div class="org">Suzhou Vocational Institute of Industrial Technology</div>
+      <ul><li>Participated in academic and cultural exchange activities.</li><li>Collaborated with students from different backgrounds.</li><li>Enhanced cross-cultural communication and opened me to new experiences.</li></ul></li>
+    <li><div class="when">Current</div><h3>Member, SIT Club</h3><div class="org">Nanyang Polytechnic</div>
+      <div class="metrics"><span class="metric">Team of 5 · FlexBank</span><span class="metric">Team of 6 · CleanLoop</span></div></li>
+  </ol></div>
+</div>
+</section>
+
+<section id="recognition">
+<div class="wrap">
+  <div class="sec-head"><h2>Education &amp; certifications</h2></div>
+  <div class="rec">
+    <div>
+      <h3>Education</h3>
+      <ul>
+        <li><span>Diploma in Business &amp; Financial Technology<br><small style="padding:0">Nanyang Polytechnic</small></span><small>Year 2</small></li>
+        <li><span>GCE O-Levels<br><small style="padding:0">Woodlands Secondary School</small></span><small>2021 – 2024</small></li>
+      </ul>
+      <h3 style="margin-top:32px">Awards</h3>
+      <ul>
+        <li>Sembawang West CCC – North West CDC Education Merit Award <small>2022, 2024</small></li>
+        <li>Edusave Certificate of Academic Achievement <small>2023, 2024</small></li>
+        <li>Edusave Good Progress Award <small>2021</small></li>
+        <li>Young Engineer Award <small>YEA2022-0588AL</small></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Certifications</h3>
+      <ul>
+        <li>Google Ads AI Certification</li>
+        <li>AI Fluency: Framework and Foundation</li>
+        <li>Foundational C# with Microsoft</li>
+        <li>Ethereum Learner Certificate, HackQuest</li>
+        <li>SG Eco Loop 2026 nationwide sustainability quest <small>Completion</small></li>
+        <li>Reimagine NYP: Future Spaces Hoarding Design Competition 2026 <small>Completion</small></li>
+        <li>Outward Bound Singapore <small>Completion</small></li>
+        <li>International Exchange, Suzhou Vocational Institute of Industrial Technology</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="contact" style="border-top:0">
+<div class="wrap">
+  <div class="contact">
+    <div><h2>Let's talk about an internship.</h2><p>I'm looking for a business-oriented internship in business analysis, process improvement and data-driven decision-making.</p></div>
+    <div class="lines">
+      <div class="cline"><span>LinkedIn · Chang Chong Yu</span></div>
+      <div class="cline"><span>ccy037@gmail.com</span><button type="button" data-copy="ccy037@gmail.com">Copy</button></div>
+      <div class="cline"><span>+65 9637 5098</span><button type="button" data-copy="+65 9637 5098">Copy</button></div>
+    </div>
+  </div>
+  <footer><span>© 2026 Chang Chong Yu</span><span>Nanyang Polytechnic · Business &amp; Financial Technology</span></footer>
+</div>
+</section>
+</main>
+
+<script>
+(function(){
+  var root=document.documentElement,t=document.getElementById('theme');
+  t.addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')?root.getAttribute('data-theme')==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+    root.setAttribute('data-theme',dark?'light':'dark');
+  });
+  var sc=document.getElementById('dash'),n=document.getElementById('dashN');
+  function idx(){return Math.round(sc.scrollLeft/(sc.firstElementChild.getBoundingClientRect().width+12))}
+  function go(i){var k=sc.children.length;i=Math.max(0,Math.min(k-1,i));sc.children[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'})}
+  document.getElementById('prev').onclick=function(){go(idx()-1)};
+  document.getElementById('next').onclick=function(){go(idx()+1)};
+  sc.addEventListener('scroll',function(){n.textContent=(idx()+1)+' / '+sc.children.length},{passive:true});
+  sc.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){go(idx()+1);e.preventDefault()}if(e.key==='ArrowLeft'){go(idx()-1);e.preventDefault()}});
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var v=b.getAttribute('data-copy'),span=b.previousElementSibling;
+      function done(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)}
+      function sel(){var r=document.createRange();r.selectNodeContents(span);var s=getSelection();s.removeAllRanges();s.addRange(r)}
+      try{navigator.clipboard.writeText(v).then(done,sel)}catch(e){sel()}
+    });
+  });
+})();
+</script>
+
+</body></html>
